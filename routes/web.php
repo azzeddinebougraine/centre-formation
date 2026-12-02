@@ -2,6 +2,24 @@
 
 use Illuminate\Support\Facades\Route;
 
+$formations = [
+    1 => [
+        'titre' => 'Initiation à l\'informatique',
+        'duree' => 8,
+        'salle' => 'A1',
+    ],
+    2 => [
+        'titre' => 'Développement web avec PHP',
+        'duree' => 16,
+        'salle' => 'B2',
+    ],
+    3 => [
+        'titre' => 'Découverte de Laravel',
+        'duree' => 12,
+        'salle' => 'C1',
+    ],
+];
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -21,12 +39,12 @@ Route::get('/horaire', function () {
 // Route::get('/accueil', function () {
 //     return view("accueil");
 // });
-//
+
 // Route::get('/accueil', function () {
 //     $nomCentre = 'Centre Atlas';
 //     return view('accueil', ['nomCentre' => $nomCentre]);
 // });
-//
+
 Route::get('/accueil', function () {
     $nomCentre = 'Centre Horizon';
     $villeCentre = 'Rabat';
@@ -41,6 +59,39 @@ Route::get('/contact', function () {
     return view('contact', ['villeCentre' => $villeCentre]);
 });
 
+// Route::get('/formations', function () {
+//     return view('formations');
+// });
+
 Route::get('/formations', function () {
-    return view('formations');
+    $formations = [
+        // 'Initiation à l\'informatique',
+        // 'Développement web avec PHP',
+        // 'Découverte de Laravel',
+        
+        // 1 => ['titre' => 'Initiation à l\'informatique', 'duree' => 8],
+        // 2 => ['titre' => 'Développement web avec PHP', 'duree' => 16],
+        // 3 => ['titre' => 'Découverte de Laravel', 'duree' => 12],
+
+        1 => ['titre' => 'Initiation à l\'informatique', 'duree' => 8, 'salle' => 'A1'],
+        2 => ['titre' => 'Développement web avec PHP', 'duree' => 16, 'salle' => 'B2'],
+        3 => ['titre' => 'Découverte de Laravel', 'duree' => 12, 'salle' => 'C1'],
+    ];
+    return view('formations', ['formations' => $formations]);
 });
+
+Route::get('/formations/{id}', function (string $id) {
+    return 'Vous consultez la formation numéro ' . $id;
+})->whereNumber('id');
+
+Route::get('/formations', function () use ($formations) {
+    return view('formations', ['formations' => $formations]);
+});
+
+Route::get('/formations/{id}', function (string $id) use ($formations) {
+    if (!isset($formations[$id])) {
+        abort(404);
+    }
+    $formation = $formations[$id];
+    return view('fiche', ['formation' => $formation]);
+})->whereNumber('id');

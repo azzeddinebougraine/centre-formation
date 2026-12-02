@@ -6,7 +6,33 @@
 </head>
 <body>
     @include('menu')
+<!-- <ul>
+  <li>Initiation à l'informatique</li>
+  <li>Développement web avec PHP</li>
+  <li>Découverte de Laravel</li>
+</ul> -->
 
-    
+<!-- <ul>
+    @foreach ($formations as $formation)
+        <li>{{ $formation['titre'] }} - {{ $formation['duree'] }} heures</li>
+    @endforeach
+</ul> -->
+
+<!-- <ul>
+    @foreach ($formations as $formation)
+        <li>{{ $formation['titre'] }} — {{ $formation['duree'] }} heures — Salle {{ $formation['salle'] }}</li>
+    @endforeach
+</ul> -->
+
+<ul>
+    @foreach ($formations as $id => $formation)
+        <li>
+            <a href="/formations/{{ $id }}">
+                {{ $formation['titre'] }}
+            </a>
+            - {{ $formation['duree'] }} heures
+        </li>
+    @endforeach
+</ul>
 </body>
 </html>
