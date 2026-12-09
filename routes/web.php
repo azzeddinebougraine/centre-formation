@@ -103,8 +103,13 @@ Route::get('/contact', [PageController::class, 'contact'])
 // Route::get('/formations', [FormationController::class, 'index']);
 // Route::get('/formations/{id}', [FormationController::class, 'show'])->whereNumber('id');
 
-Route::get('/formations', [FormationController::class, 'index'])
+// Route::get('/formations', [FormationController::class, 'index'])
+//     ->name('formations.index');
+// Route::get('/formations/{id}', [FormationController::class, 'show'])
+//     ->whereNumber('id')
+//     ->name('formations.show');
+Route::get('/catalogue', [FormationController::class, 'index'])
     ->name('formations.index');
-Route::get('/formations/{id}', [FormationController::class, 'show'])
+Route::get('/catalogue/{id}', [FormationController::class, 'show'])
     ->whereNumber('id')
     ->name('formations.show');

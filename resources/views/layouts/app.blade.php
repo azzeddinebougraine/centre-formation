@@ -5,11 +5,16 @@
     <title>@yield('titre') - Centre de formation</title>
 </head>
 <body>
-    <nav>
+    <!-- <nav>
         <a href="/accueil">Accueil</a>
         <a href="/formations">Formations</a>
         <a href="/contact">Contact</a>
-    </nav>
+    </nav> -->
+    <nav>
+    <a href="{{ route('accueil') }}">Accueil</a>
+    <a href="{{ route('formations.index') }}">Formations</a>
+    <a href="{{ route('contact') }}">Contact</a>
+</nav>
 
     @yield('contenu')
 

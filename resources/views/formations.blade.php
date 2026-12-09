@@ -46,7 +46,10 @@
     <ul>
         @foreach ($formations as $id => $formation)
             <li>
-                <a href="/formations/{{ $id }}">
+                <!-- <a href="/formations/{{ $id }}">
+                    {{ $formation['titre'] }}
+                </a> -->
+                <a href="{{ route('formations.show', $id) }}">
                     {{ $formation['titre'] }}
                 </a>
                 - {{ $formation['duree'] }} heures

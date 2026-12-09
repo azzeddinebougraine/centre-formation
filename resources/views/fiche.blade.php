@@ -29,5 +29,8 @@
         <p>Formation courte</p>
     @endif
     <p>Salle : {{ $formation['salle'] }}</p>
-    <a href="/formations">Retour au catalogue</a>
+    <!-- <a href="/formations">Retour au catalogue</a> -->
+     <a href="{{ route('formations.index') }}">
+        Retour au catalogue
+    </a>
 @endsection
