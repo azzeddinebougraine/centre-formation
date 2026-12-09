@@ -1,24 +1,26 @@
 <?php
 
+use App\Http\Controllers\FormationController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
-$formations = [
-    1 => [
-        'titre' => 'Initiation à l\'informatique',
-        'duree' => 8,
-        'salle' => 'A1',
-    ],
-    2 => [
-        'titre' => 'Développement web avec PHP',
-        'duree' => 16,
-        'salle' => 'B2',
-    ],
-    3 => [
-        'titre' => 'Découverte de Laravel',
-        'duree' => 12,
-        'salle' => 'C1',
-    ],
-];
+// $formations = [
+//     1 => [
+//         'titre' => 'Initiation à l\'informatique',
+//         'duree' => 8,
+//         'salle' => 'A1',
+//     ],
+//     2 => [
+//         'titre' => 'Développement web avec PHP',
+//         'duree' => 16,
+//         'salle' => 'B2',
+//     ],
+//     3 => [
+//         'titre' => 'Découverte de Laravel',
+//         'duree' => 12,
+//         'salle' => 'C1',
+//     ],
+// ];
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,53 +47,53 @@ Route::get('/horaire', function () {
 //     return view('accueil', ['nomCentre' => $nomCentre]);
 // });
 
-Route::get('/accueil', function () {
-    $nomCentre = 'Centre Horizon';
-    $villeCentre = 'Rabat';
-    return view('accueil', [
-        'nomCentre' => $nomCentre,
-        'ville' => $villeCentre,
-    ]);
-});
+// Route::get('/accueil', function () {
+//     $nomCentre = 'Centre Horizon';
+//     $villeCentre = 'Rabat';
+//     return view('accueil', [
+//         'nomCentre' => $nomCentre,
+//         'ville' => $villeCentre,
+//     ]);
+// });
 
-Route::get('/contact', function () {
-    $villeCentre = 'Rabat';
-    return view('contact', ['villeCentre' => $villeCentre]);
-});
+// Route::get('/contact', function () {
+//     $villeCentre = 'Rabat';
+//     return view('contact', ['villeCentre' => $villeCentre]);
+// });
+
+Route::get('/accueil', [PageController::class, 'accueil']);
+Route::get('/contact', [PageController::class, 'contact']);
 
 // Route::get('/formations', function () {
 //     return view('formations');
 // });
 
-Route::get('/formations', function () {
-    $formations = [
-        // 'Initiation à l\'informatique',
-        // 'Développement web avec PHP',
-        // 'Découverte de Laravel',
-        
-        // 1 => ['titre' => 'Initiation à l\'informatique', 'duree' => 8],
-        // 2 => ['titre' => 'Développement web avec PHP', 'duree' => 16],
-        // 3 => ['titre' => 'Découverte de Laravel', 'duree' => 12],
+// Route::get('/formations', function () {
+//     $formations = [
+//         1 => ['titre' => 'Initiation à l\'informatique', 'duree' => 8, 'salle' => 'A1'],
+//         2 => ['titre' => 'Développement web avec PHP', 'duree' => 16, 'salle' => 'B2'],
+//         3 => ['titre' => 'Découverte de Laravel', 'duree' => 12, 'salle' => 'C1'],
+//     ];
+//     return view('formations', ['formations' => $formations]);
+// });
 
-        1 => ['titre' => 'Initiation à l\'informatique', 'duree' => 8, 'salle' => 'A1'],
-        2 => ['titre' => 'Développement web avec PHP', 'duree' => 16, 'salle' => 'B2'],
-        3 => ['titre' => 'Découverte de Laravel', 'duree' => 12, 'salle' => 'C1'],
-    ];
-    return view('formations', ['formations' => $formations]);
-});
+// Route::get('/formations/{id}', function (string $id) {
+//     return 'Vous consultez la formation numéro ' . $id;
+// })->whereNumber('id');
 
-Route::get('/formations/{id}', function (string $id) {
-    return 'Vous consultez la formation numéro ' . $id;
-})->whereNumber('id');
+// Route::get('/formations', function () use ($formations) {
+//     return view('formations', ['formations' => $formations]);
+// });
 
-Route::get('/formations', function () use ($formations) {
-    return view('formations', ['formations' => $formations]);
-});
+// Ancienne route de fiche (closure), remplacée par le contrôleur
+// Route::get('/formations/{id}', function (string $id) use ($formations) {
+//     if (!isset($formations[$id])) {
+//         abort(404);
+//     }
+//     $formation = $formations[$id];
+//     return view('fiche', ['formation' => $formation]);
+// })->whereNumber('id');
 
-Route::get('/formations/{id}', function (string $id) use ($formations) {
-    if (!isset($formations[$id])) {
-        abort(404);
-    }
-    $formation = $formations[$id];
-    return view('fiche', ['formation' => $formation]);
-})->whereNumber('id');
+// Nouvelles routes : le catalogue passe par le contrôleur
+Route::get('/formations', [FormationController::class, 'index']);
+Route::get('/formations/{id}', [FormationController::class, 'show'])->whereNumber('id');
