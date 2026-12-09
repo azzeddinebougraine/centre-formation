@@ -44,7 +44,7 @@
 @section('contenu')
     <h1>Catalogue des formations</h1>
     <ul>
-        @foreach ($formations as $id => $formation)
+        @forelse ($formations as $id => $formation)
             <li>
                 <!-- <a href="/formations/{{ $id }}">
                     {{ $formation['titre'] }}
@@ -54,6 +54,8 @@
                 </a>
                 - {{ $formation['duree'] }} heures
             </li>
-        @endforeach
+        @empty
+            <li>Aucune formation pour le moment.</li>
+        @endforelse
     </ul>
 @endsection
