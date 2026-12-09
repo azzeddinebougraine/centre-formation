@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Nos formations</title>
 </head>
 <body>
-    @include('menu')
+    @include('menu') -->
 <!-- <ul>
   <li>Initiation à l'informatique</li>
   <li>Développement web avec PHP</li>
@@ -23,7 +23,7 @@
         <li>{{ $formation['titre'] }} — {{ $formation['duree'] }} heures — Salle {{ $formation['salle'] }}</li>
     @endforeach
 </ul> -->
-
+<!-- 
 <ul>
     @foreach ($formations as $id => $formation)
         <li>
@@ -35,4 +35,22 @@
     @endforeach
 </ul>
 </body>
-</html>
+</html> -->
+
+@extends('layouts.app')
+
+@section('titre', 'Catalogue des formations')
+
+@section('contenu')
+    <h1>Catalogue des formations</h1>
+    <ul>
+        @foreach ($formations as $id => $formation)
+            <li>
+                <a href="/formations/{{ $id }}">
+                    {{ $formation['titre'] }}
+                </a>
+                - {{ $formation['duree'] }} heures
+            </li>
+        @endforeach
+    </ul>
+@endsection
