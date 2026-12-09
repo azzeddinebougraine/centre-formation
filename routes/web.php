@@ -61,8 +61,13 @@ Route::get('/horaire', function () {
 //     return view('contact', ['villeCentre' => $villeCentre]);
 // });
 
-Route::get('/accueil', [PageController::class, 'accueil']);
-Route::get('/contact', [PageController::class, 'contact']);
+// Route::get('/accueil', [PageController::class, 'accueil']);
+// Route::get('/contact', [PageController::class, 'contact']);
+
+Route::get('/accueil', [PageController::class, 'accueil'])
+    ->name('accueil');
+Route::get('/contact', [PageController::class, 'contact'])
+    ->name('contact');
 
 // Route::get('/formations', function () {
 //     return view('formations');
@@ -94,6 +99,12 @@ Route::get('/contact', [PageController::class, 'contact']);
 //     return view('fiche', ['formation' => $formation]);
 // })->whereNumber('id');
 
-// Nouvelles routes : le catalogue passe par le contrôleur
-Route::get('/formations', [FormationController::class, 'index']);
-Route::get('/formations/{id}', [FormationController::class, 'show'])->whereNumber('id');
+
+// Route::get('/formations', [FormationController::class, 'index']);
+// Route::get('/formations/{id}', [FormationController::class, 'show'])->whereNumber('id');
+
+Route::get('/formations', [FormationController::class, 'index'])
+    ->name('formations.index');
+Route::get('/formations/{id}', [FormationController::class, 'show'])
+    ->whereNumber('id')
+    ->name('formations.show');
