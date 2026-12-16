@@ -110,6 +110,13 @@ Route::get('/contact', [PageController::class, 'contact'])
 //     ->name('formations.show');
 Route::get('/catalogue', [FormationController::class, 'index'])
     ->name('formations.index');
-Route::get('/catalogue/{id}', [FormationController::class, 'show'])
+
+Route::get('/formations/creer', [FormationController::class, 'create'])
+    ->name('formations.create');
+
+Route::post('/formations', [FormationController::class, 'store'])
+    ->name('formations.store');
+
+Route::get('/formations/{id}', [FormationController::class, 'show'])
     ->whereNumber('id')
     ->name('formations.show');

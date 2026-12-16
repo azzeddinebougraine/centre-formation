@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>@yield('titre') - Centre de formation</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
     <!-- <nav>

@@ -1,0 +1,12 @@
+body {
+    max-width: 40rem;
+    margin: 2rem auto;
+    font-family: sans-serif;
+}
+
+nav a { margin-right: 1.5rem; }
+
+nav a.actif {
+    font-weight: bold;
+    text-decoration: underline;
+}

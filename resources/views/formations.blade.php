@@ -36,26 +36,37 @@
 </ul>
 </body>
 </html> -->
-
 @extends('layouts.app')
 
 @section('titre', 'Catalogue des formations')
 
 @section('contenu')
+
     <h1>Catalogue des formations</h1>
+
+    <a href="{{ route('formations.create') }}">
+        Nouvelle formation
+    </a>
+
     <ul>
-        @forelse ($formations as $id => $formation)
+        {{-- @forelse ($formations as $id => $formation) --}}
+        @foreach ($formations as $formation)
             <li>
-                <!-- <a href="/formations/{{ $id }}">
+                {{-- <a href="/formations/{{ $id }}">
                     {{ $formation['titre'] }}
-                </a> -->
-                <a href="{{ route('formations.show', $id) }}">
+                </a> --}}
+                {{-- <a href="{{ route('formations.show', $id) }}">
                     {{ $formation['titre'] }}
                 </a>
-                - {{ $formation['duree'] }} heures
+                {{ $formation['duree'] }} heures --}}
+                <a href="{{ route('formations.show', $formation->id) }}">
+                    {{ $formation->titre }}
+                </a>
             </li>
-        @empty
+        @endforeach
+        {{-- @empty
             <li>Aucune formation pour le moment.</li>
-        @endforelse
+        @endforelse --}}
     </ul>
+
 @endsection
